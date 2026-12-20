@@ -1,0 +1,692 @@
+[
+  {
+    "cat": "突击步枪",
+    "name": "M4A1",
+    "id": "01",
+    "file": "01-M4A1.glb",
+    "concept": false,
+    "tris": 70280,
+    "optic": true,
+    "bytes": 325584
+  },
+  {
+    "cat": "突击步枪",
+    "name": "K416",
+    "id": "02",
+    "file": "02-K416.glb",
+    "concept": false,
+    "tris": 61701,
+    "optic": false,
+    "bytes": 282240
+  },
+  {
+    "cat": "突击步枪",
+    "name": "CAR-15",
+    "id": "03",
+    "file": "03-CAR-15.glb",
+    "concept": false,
+    "tris": 52104,
+    "optic": false,
+    "bytes": 246316
+  },
+  {
+    "cat": "突击步枪",
+    "name": "M16A4",
+    "id": "04",
+    "file": "04-M16A4.glb",
+    "concept": false,
+    "tris": 74112,
+    "optic": true,
+    "bytes": 328184
+  },
+  {
+    "cat": "突击步枪",
+    "name": "AUG",
+    "id": "05",
+    "file": "05-AUG.glb",
+    "concept": false,
+    "tris": 62512,
+    "optic": true,
+    "bytes": 291956
+  },
+  {
+    "cat": "突击步枪",
+    "name": "SG552",
+    "id": "06",
+    "file": "06-SG552.glb",
+    "concept": false,
+    "tris": 62128,
+    "optic": false,
+    "bytes": 297180
+  },
+  {
+    "cat": "突击步枪",
+    "name": "AKM",
+    "id": "07",
+    "file": "07-AKM.glb",
+    "concept": false,
+    "tris": 46024,
+    "optic": false,
+    "bytes": 220876
+  },
+  {
+    "cat": "突击步枪",
+    "name": "AK-12",
+    "id": "08",
+    "file": "08-AK-12.glb",
+    "concept": false,
+    "tris": 74272,
+    "optic": false,
+    "bytes": 342676
+  },
+  {
+    "cat": "突击步枪",
+    "name": "AKS-74U",
+    "id": "09",
+    "file": "09-AKS-74U.glb",
+    "concept": false,
+    "tris": 53776,
+    "optic": false,
+    "bytes": 243508
+  },
+  {
+    "cat": "突击步枪",
+    "name": "AN94",
+    "id": "10",
+    "file": "10-AN94.glb",
+    "concept": false,
+    "tris": 44348,
+    "optic": false,
+    "bytes": 219148
+  },
+  {
+    "cat": "突击步枪",
+    "name": "KC17",
+    "id": "11",
+    "file": "11-KC17.glb",
+    "concept": true,
+    "tris": 51628,
+    "optic": false,
+    "bytes": 251252
+  },
+  {
+    "cat": "突击步枪",
+    "name": "PTR-32",
+    "id": "12",
+    "file": "12-PTR-32.glb",
+    "concept": false,
+    "tris": 45876,
+    "optic": false,
+    "bytes": 231592
+  },
+  {
+    "cat": "突击步枪",
+    "name": "MK47",
+    "id": "13",
+    "file": "13-MK47.glb",
+    "concept": false,
+    "tris": 44988,
+    "optic": false,
+    "bytes": 223948
+  },
+  {
+    "cat": "突击步枪",
+    "name": "QBZ95-1",
+    "id": "14",
+    "file": "14-QBZ95-1.glb",
+    "concept": false,
+    "tris": 54240,
+    "optic": false,
+    "bytes": 254728
+  },
+  {
+    "cat": "突击步枪",
+    "name": "腾龙",
+    "id": "15",
+    "file": "15-腾龙.glb",
+    "concept": true,
+    "tris": 71800,
+    "optic": true,
+    "bytes": 342240
+  },
+  {
+    "cat": "突击步枪",
+    "name": "AR57",
+    "id": "16",
+    "file": "16-AR57.glb",
+    "concept": false,
+    "tris": 39680,
+    "optic": false,
+    "bytes": 199504
+  },
+  {
+    "cat": "突击步枪",
+    "name": "AS Val",
+    "id": "17",
+    "file": "17-AS-Val.glb",
+    "concept": false,
+    "tris": 38460,
+    "optic": false,
+    "bytes": 191448
+  },
+  {
+    "cat": "突击步枪",
+    "name": "MDR",
+    "id": "18",
+    "file": "18-MDR.glb",
+    "concept": false,
+    "tris": 46692,
+    "optic": false,
+    "bytes": 216180
+  },
+  {
+    "cat": "突击步枪",
+    "name": "RM277",
+    "id": "19",
+    "file": "19-RM277.glb",
+    "concept": false,
+    "tris": 50392,
+    "optic": true,
+    "bytes": 238120
+  },
+  {
+    "cat": "突击步枪",
+    "name": "K437",
+    "id": "20",
+    "file": "20-K437.glb",
+    "concept": false,
+    "tris": 55134,
+    "optic": true,
+    "bytes": 274884
+  },
+  {
+    "cat": "突击步枪",
+    "name": "MCX LT",
+    "id": "21",
+    "file": "21-MCX-LT.glb",
+    "concept": false,
+    "tris": 60950,
+    "optic": true,
+    "bytes": 311948
+  },
+  {
+    "cat": "战斗步枪",
+    "name": "ASh-12",
+    "id": "22",
+    "file": "22-ASh-12.glb",
+    "concept": false,
+    "tris": 72816,
+    "optic": false,
+    "bytes": 313444
+  },
+  {
+    "cat": "战斗步枪",
+    "name": "G3",
+    "id": "23",
+    "file": "23-G3.glb",
+    "concept": false,
+    "tris": 60272,
+    "optic": false,
+    "bytes": 302316
+  },
+  {
+    "cat": "战斗步枪",
+    "name": "SCAR-H",
+    "id": "24",
+    "file": "24-SCAR-H.glb",
+    "concept": false,
+    "tris": 68380,
+    "optic": false,
+    "bytes": 313388
+  },
+  {
+    "cat": "战斗步枪",
+    "name": "M7",
+    "id": "25",
+    "file": "25-M7.glb",
+    "concept": false,
+    "tris": 320470,
+    "optic": true,
+    "bytes": 1372956
+  },
+  {
+    "cat": "冲锋枪",
+    "name": "MP5",
+    "id": "26",
+    "file": "26-MP5.glb",
+    "concept": false,
+    "tris": 52703,
+    "optic": false,
+    "bytes": 239436
+  },
+  {
+    "cat": "冲锋枪",
+    "name": "MP7",
+    "id": "27",
+    "file": "27-MP7.glb",
+    "concept": false,
+    "tris": 68340,
+    "optic": false,
+    "bytes": 294540
+  },
+  {
+    "cat": "冲锋枪",
+    "name": "UZI",
+    "id": "28",
+    "file": "28-UZI.glb",
+    "concept": false,
+    "tris": 52988,
+    "optic": false,
+    "bytes": 246764
+  },
+  {
+    "cat": "冲锋枪",
+    "name": "P90",
+    "id": "29",
+    "file": "29-P90.glb",
+    "concept": false,
+    "tris": 48280,
+    "optic": false,
+    "bytes": 217912
+  },
+  {
+    "cat": "冲锋枪",
+    "name": "Vector",
+    "id": "30",
+    "file": "30-Vector.glb",
+    "concept": false,
+    "tris": 77776,
+    "optic": false,
+    "bytes": 361692
+  },
+  {
+    "cat": "冲锋枪",
+    "name": "SMG-45",
+    "id": "31",
+    "file": "31-SMG-45.glb",
+    "concept": false,
+    "tris": 60796,
+    "optic": false,
+    "bytes": 315572
+  },
+  {
+    "cat": "冲锋枪",
+    "name": "QCQ171",
+    "id": "32",
+    "file": "32-QCQ171.glb",
+    "concept": false,
+    "tris": 73138,
+    "optic": false,
+    "bytes": 318756
+  },
+  {
+    "cat": "冲锋枪",
+    "name": "MK4",
+    "id": "33",
+    "file": "33-MK4.glb",
+    "concept": true,
+    "tris": 83968,
+    "optic": true,
+    "bytes": 365464
+  },
+  {
+    "cat": "冲锋枪",
+    "name": "野牛",
+    "id": "34",
+    "file": "34-野牛.glb",
+    "concept": false,
+    "tris": 58432,
+    "optic": false,
+    "bytes": 277288
+  },
+  {
+    "cat": "冲锋枪",
+    "name": "勇士",
+    "id": "35",
+    "file": "35-勇士.glb",
+    "concept": false,
+    "tris": 56648,
+    "optic": false,
+    "bytes": 267548
+  },
+  {
+    "cat": "冲锋枪",
+    "name": "汤姆逊",
+    "id": "36",
+    "file": "36-汤姆逊.glb",
+    "concept": false,
+    "tris": 67040,
+    "optic": false,
+    "bytes": 283600
+  },
+  {
+    "cat": "紧凑突击步枪",
+    "name": "SR-3M",
+    "id": "37",
+    "file": "37-SR-3M.glb",
+    "concept": false,
+    "tris": 43500,
+    "optic": false,
+    "bytes": 210368
+  },
+  {
+    "cat": "射手步枪",
+    "name": "Mini-14",
+    "id": "38",
+    "file": "38-Mini-14.glb",
+    "concept": false,
+    "tris": 34456,
+    "optic": false,
+    "bytes": 161716
+  },
+  {
+    "cat": "射手步枪",
+    "name": "SKS",
+    "id": "39",
+    "file": "39-SKS.glb",
+    "concept": false,
+    "tris": 41300,
+    "optic": false,
+    "bytes": 191444
+  },
+  {
+    "cat": "射手步枪",
+    "name": "M14",
+    "id": "40",
+    "file": "40-M14.glb",
+    "concept": false,
+    "tris": 53800,
+    "optic": false,
+    "bytes": 243604
+  },
+  {
+    "cat": "射手步枪",
+    "name": "SR9",
+    "id": "41",
+    "file": "41-SR9.glb",
+    "concept": false,
+    "tris": 58364,
+    "optic": false,
+    "bytes": 299856
+  },
+  {
+    "cat": "射手步枪",
+    "name": "SR-25",
+    "id": "42",
+    "file": "42-SR-25.glb",
+    "concept": false,
+    "tris": 99572,
+    "optic": true,
+    "bytes": 424868
+  },
+  {
+    "cat": "射手步枪",
+    "name": "PSG-1",
+    "id": "43",
+    "file": "43-PSG-1.glb",
+    "concept": false,
+    "tris": 82796,
+    "optic": true,
+    "bytes": 359644
+  },
+  {
+    "cat": "射手步枪",
+    "name": "SVD",
+    "id": "44",
+    "file": "44-SVD.glb",
+    "concept": false,
+    "tris": 48198,
+    "optic": true,
+    "bytes": 245120
+  },
+  {
+    "cat": "射手步枪",
+    "name": "SVCH",
+    "id": "45",
+    "file": "45-SVCH.glb",
+    "concept": false,
+    "tris": 46196,
+    "optic": false,
+    "bytes": 231844
+  },
+  {
+    "cat": "射手步枪",
+    "name": "VSS",
+    "id": "46",
+    "file": "46-VSS.glb",
+    "concept": false,
+    "tris": 52116,
+    "optic": true,
+    "bytes": 255800
+  },
+  {
+    "cat": "射手步枪",
+    "name": "杠杆式步枪",
+    "id": "47",
+    "file": "47-杠杆式步枪.glb",
+    "concept": true,
+    "tris": 32712,
+    "optic": false,
+    "bytes": 169656
+  },
+  {
+    "cat": "狙击步枪",
+    "name": "M700",
+    "id": "48",
+    "file": "48-M700.glb",
+    "concept": false,
+    "tris": 33766,
+    "optic": true,
+    "bytes": 165536
+  },
+  {
+    "cat": "狙击步枪",
+    "name": "SV-98",
+    "id": "49",
+    "file": "49-SV-98.glb",
+    "concept": false,
+    "tris": 53124,
+    "optic": true,
+    "bytes": 255972
+  },
+  {
+    "cat": "狙击步枪",
+    "name": "R93",
+    "id": "50",
+    "file": "50-R93.glb",
+    "concept": false,
+    "tris": 50224,
+    "optic": true,
+    "bytes": 252724
+  },
+  {
+    "cat": "狙击步枪",
+    "name": "AWM",
+    "id": "51",
+    "file": "51-AWM.glb",
+    "concept": false,
+    "tris": 63668,
+    "optic": true,
+    "bytes": 296292
+  },
+  {
+    "cat": "狙击步枪",
+    "name": "M82",
+    "id": "52",
+    "file": "52-M82.glb",
+    "concept": false,
+    "tris": 79140,
+    "optic": true,
+    "bytes": 375256
+  },
+  {
+    "cat": "机枪",
+    "name": "M249",
+    "id": "53",
+    "file": "53-M249.glb",
+    "concept": false,
+    "tris": 45784,
+    "optic": false,
+    "bytes": 226308
+  },
+  {
+    "cat": "机枪",
+    "name": "M250",
+    "id": "54",
+    "file": "54-M250.glb",
+    "concept": false,
+    "tris": 63336,
+    "optic": true,
+    "bytes": 318324
+  },
+  {
+    "cat": "机枪",
+    "name": "PKM",
+    "id": "55",
+    "file": "55-PKM.glb",
+    "concept": false,
+    "tris": 47380,
+    "optic": false,
+    "bytes": 224972
+  },
+  {
+    "cat": "机枪",
+    "name": "QJB201",
+    "id": "56",
+    "file": "56-QJB201.glb",
+    "concept": false,
+    "tris": 60540,
+    "optic": true,
+    "bytes": 286172
+  },
+  {
+    "cat": "霰弹枪",
+    "name": "M870",
+    "id": "57",
+    "file": "57-M870.glb",
+    "concept": false,
+    "tris": 56398,
+    "optic": false,
+    "bytes": 254544
+  },
+  {
+    "cat": "霰弹枪",
+    "name": "M1014",
+    "id": "58",
+    "file": "58-M1014.glb",
+    "concept": false,
+    "tris": 68890,
+    "optic": false,
+    "bytes": 326056
+  },
+  {
+    "cat": "霰弹枪",
+    "name": "S12K",
+    "id": "59",
+    "file": "59-S12K.glb",
+    "concept": false,
+    "tris": 62132,
+    "optic": false,
+    "bytes": 281352
+  },
+  {
+    "cat": "霰弹枪",
+    "name": "725双管",
+    "id": "60",
+    "file": "60-725双管.glb",
+    "concept": false,
+    "tris": 37808,
+    "optic": false,
+    "bytes": 199820
+  },
+  {
+    "cat": "霰弹枪",
+    "name": "FS-12",
+    "id": "61",
+    "file": "61-FS-12.glb",
+    "concept": true,
+    "tris": 64466,
+    "optic": false,
+    "bytes": 298944
+  },
+  {
+    "cat": "手枪",
+    "name": "G17",
+    "id": "62",
+    "file": "62-G17.glb",
+    "concept": false,
+    "tris": 54820,
+    "optic": false,
+    "bytes": 269516
+  },
+  {
+    "cat": "手枪",
+    "name": "G18",
+    "id": "63",
+    "file": "63-G18.glb",
+    "concept": false,
+    "tris": 54140,
+    "optic": false,
+    "bytes": 271196
+  },
+  {
+    "cat": "手枪",
+    "name": "93R",
+    "id": "64",
+    "file": "64-93R.glb",
+    "concept": false,
+    "tris": 52304,
+    "optic": false,
+    "bytes": 253848
+  },
+  {
+    "cat": "手枪",
+    "name": "QSZ92G",
+    "id": "65",
+    "file": "65-QSZ92G.glb",
+    "concept": false,
+    "tris": 54420,
+    "optic": false,
+    "bytes": 253140
+  },
+  {
+    "cat": "手枪",
+    "name": "M1911",
+    "id": "66",
+    "file": "66-M1911.glb",
+    "concept": false,
+    "tris": 55660,
+    "optic": false,
+    "bytes": 285352
+  },
+  {
+    "cat": "手枪",
+    "name": "沙漠之鹰",
+    "id": "67",
+    "file": "67-沙漠之鹰.glb",
+    "concept": false,
+    "tris": 61588,
+    "optic": false,
+    "bytes": 271760
+  },
+  {
+    "cat": "手枪",
+    "name": ".357左轮",
+    "id": "68",
+    "file": "68-357左轮.glb",
+    "concept": true,
+    "tris": 55932,
+    "optic": false,
+    "bytes": 256696
+  },
+  {
+    "cat": "特殊武器",
+    "name": "复合弓",
+    "id": "69",
+    "file": "69-复合弓.glb",
+    "concept": true,
+    "tris": 129516,
+    "optic": false,
+    "bytes": 496280
+  }
+]
