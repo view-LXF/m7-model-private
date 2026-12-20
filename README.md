@@ -4,7 +4,7 @@
 
 ## 高清版 · 出厂原色
 
-[下载分支 ZIP](https://github.com/view-LXF/m7-model-private/archive/refs/heads/models/handbook-69.zip) 后完整解压，使用新版 Chrome 或 Edge 打开 `Studio-69/index.html`。首次打开显示 M7。解压后可以断网使用，请把 `data` 和 `8K` 保留在页面旁边。
+[下载已核验的高清版 ZIP](https://github.com/view-LXF/m7-model-private/archive/ee9622bb89860cc227785e2899b02c3b654e007b.zip) 后完整解压，使用新版 Chrome 或 Edge 打开 `Studio-69/index.html`。首次打开显示 M7。解压后可以断网使用，请把 `data` 和 `8K` 保留在页面旁边。
 
 [![M7 可旋转模型的浏览器截图](Studio-69/Preview.jpg)](Studio-69/Overview.jpg)
 
