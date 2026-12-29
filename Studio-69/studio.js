@@ -23,7 +23,7 @@ function startStudio(createRenderer, createPhotos) {
     console.warn(message, error?.message)
   }
 
-  let current, renderer, timer, repeatTimer
+  let current, renderer, loadTimer
   let results = catalog
   let photo = false
   let revision = 0
@@ -76,8 +76,7 @@ function startStudio(createRenderer, createPhotos) {
 
   const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[\s._\-–—]/g, '')
   const terms = new Map(catalog.map(item => [item, [item.id, normalize(item.name), normalize(item.cat)]]))
-  function filterList(autoSelect = true) {
-    clearTimeout(timer)
+  function filterList(autoSelect = true, delay = 150) {
     const query = normalize(search.value)
     results = catalog.filter(item => (!filter.value || item.cat === filter.value)
       && terms.get(item).some(term => term.includes(query)))
@@ -105,7 +104,7 @@ function startStudio(createRenderer, createPhotos) {
     list.scrollTop = 0
     const target = exact || (results.includes(current) ? current : results[0])
     if (autoSelect && target && target !== current) {
-      timer = setTimeout(() => select(target), 150)
+      select(target, photo, delay)
     } else if (target === current) reveal()
     return exact || results[0]
   }
@@ -114,7 +113,7 @@ function startStudio(createRenderer, createPhotos) {
     if (!results.length) return
     const index = results.indexOf(current)
     const next = index < 0 ? 0 : (index + direction + results.length) % results.length
-    select(results[next], photo, repeat)
+    select(results[next], photo, repeat ? 95 : 0)
   }
   function panel(open) {
     $('lightPanel').hidden = !open
@@ -141,10 +140,9 @@ function startStudio(createRenderer, createPhotos) {
     select(item, still)
   }
 
-  function select(item, still = photo, repeat = false) {
+  function select(item, still = photo, delay = 0) {
     if (!item) return
-    clearTimeout(timer)
-    clearTimeout(repeatTimer)
+    clearTimeout(loadTimer)
     const token = ++revision
     renderer?.cancel()
     panel(false)
@@ -181,8 +179,8 @@ function startStudio(createRenderer, createPhotos) {
       preview.alt = ''
       status.prepend(preview)
     }
-    // Keep the label responsive while the arrow key is held down.
-    if (repeat) repeatTimer = setTimeout(() => show(item, token), 95)
+    // Commit the selection now, but skip intermediate loads during typing or key repeat.
+    if (delay) loadTimer = setTimeout(() => show(item, token), delay)
     else show(item, token)
   }
 
@@ -240,7 +238,6 @@ function startStudio(createRenderer, createPhotos) {
   $('cameraTop').onclick = $('camera').onclick = () => {
     panel(false)
     if (!renderer || !canvas.dataset.ready) return
-    clearTimeout(timer)
     $('shotStatus').textContent = ''
     if (renderer.weak) dialog.querySelector('[value="3840"]').checked = true
     dialog.showModal()
@@ -279,7 +276,7 @@ function startStudio(createRenderer, createPhotos) {
   search.oncompositionstart = () => { composing = true }
   search.oncompositionend = () => { composing = false; filterList() }
   search.oninput = event => { if (!composing && !event.isComposing) filterList() }
-  filter.onchange = () => filterList()
+  filter.onchange = () => filterList(true, 0)
   $('menuBtn').onclick = () => drawer($('menuBtn').getAttribute('aria-expanded') !== 'true')
   $('mask').onclick = $('close').onclick = () => {
     drawer(false)

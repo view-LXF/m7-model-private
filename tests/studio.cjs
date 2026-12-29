@@ -78,7 +78,17 @@ async function check(browser) {
   })
   await ready('25')
   assert.equal(requests.some(name => /^(1[6-9]|2[0-4])\.js$/.test(name)), false)
-  await click('stillMode')
+  // Switching modes inside the search delay must target the new selection.
+  await page.evaluate(() => {
+    const input = document.getElementById('find')
+    input.value = '复合弓'
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+    document.getElementById('stillMode').click()
+  })
+  await ready('69', 'photo')
+  assert.equal(requests.includes('69.js'), false)
+  await find.fill('M7')
+  await find.press('Enter')
   await ready('25', 'photo')
   await click('macro')
   await ready('25-Detail', 'photo')
