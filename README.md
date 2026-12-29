@@ -4,7 +4,11 @@
 
 ## 高清版 · 出厂原色
 
-[下载已核验的高清版 ZIP](https://github.com/view-LXF/m7-model-private/archive/ee9622bb89860cc227785e2899b02c3b654e007b.zip) 后完整解压，使用新版 Chrome 或 Edge 打开 `Studio-69/index.html`。首次打开显示 M7。解压后可以断网使用，请把 `data` 和 `8K` 保留在页面旁边。
+[下载已核验的高清版 ZIP](https://github.com/view-LXF/m7-model-private/archive/d088b58ca4bab9d22ed40d1a2fc9fa6b1e9c6342.zip) 后完整解压，使用新版 Chrome 或 Edge 打开 `Studio-69/index.html`。首次打开显示 M7。解压后可以断网使用，请保留 `Studio-69` 的完整目录结构，包括 `assets.js`、`studio.js`、`data` 和 `8K`。
+
+- **快速查找**　按 `/` 搜索，输入两位编号或型号后按回车。支持中文和全角字符。长按左右方向键时先更新缩略图，停下后加载所选款式。
+- **只看原图**　将地址栏中 `index.html` 后的内容换成 `#25/8k` 可直接打开 M7 静帧，跳过三维模型和贴图。换成 `#25` 则打开三维视图，编号可替换为 01–69。
+- **按需加载**　默认 M7 首开需要读取的文件从 14.53 MB 减至 11.78 MB（约 19%）。这里统计入口、脚本、模型和所需贴图的字节数。实际耗时取决于设备，完整 ZIP 仍包含全部素材。
 
 [![M7 可旋转模型的浏览器截图](Studio-69/Preview.jpg)](Studio-69/Overview.jpg)
 
