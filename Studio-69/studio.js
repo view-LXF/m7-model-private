@@ -32,11 +32,15 @@ function startStudio(createRenderer, createPhotos) {
   const reveal = (block = 'nearest') => list.querySelector('[aria-current]')?.scrollIntoView({block})
 
   function drawer(open) {
+    const restoreFocus = !open && $('drawer').contains(document.activeElement)
     body.classList.toggle('open', mobile.matches && open)
+    $('stage').inert = mobile.matches && open
     body.classList.toggle('closed', !mobile.matches && !open)
     $('mask').hidden = !(mobile.matches && open)
     $('menuBtn').setAttribute('aria-expanded', open)
     if (open) reveal()
+    if (mobile.matches && open) $('close').focus({preventScroll: true})
+    if (restoreFocus) $('menuBtn').focus({preventScroll: true})
     requestAnimationFrame(layout)
   }
 
@@ -122,7 +126,13 @@ function startStudio(createRenderer, createPhotos) {
     if (item) return {item, still: !!match[2]}
     return {item: catalog.find(entry => entry.id === '25') || catalog[0], still: false}
   }
+  let pendingRoute = false
   function openLink() {
+    if (dialog.open) {
+      pendingRoute = true
+      return
+    }
+    pendingRoute = false
     const {item, still} = route()
     if (!results.includes(item)) {
       search.value = filter.value = ''
@@ -161,12 +171,16 @@ function startStudio(createRenderer, createPhotos) {
     pressed($('meshMode'), !photo)
     canvas.dataset.ready = $('photo').dataset.ready = ''
     details('', '', '')
-    try {
-      history.replaceState(null, '', '#' + item.id + (photo ? '/8k' : ''))
-    } catch { /* Some file viewers disallow history changes. */ }
+    canvas.style.visibility = 'hidden'
     photos.close()
     status.hidden = false
     status.textContent = '载入 ' + item.name + '…'
+    if (!photo) {
+      const preview = new Image()
+      preview.src = item.thumb
+      preview.alt = ''
+      status.prepend(preview)
+    }
     // Keep the label responsive while the arrow key is held down.
     if (repeat) repeatTimer = setTimeout(() => show(item, token), 95)
     else show(item, token)
@@ -174,6 +188,9 @@ function startStudio(createRenderer, createPhotos) {
 
   async function show(item, token) {
     if (token !== revision) return
+    try {
+      history.replaceState(null, '', '#' + item.id + (photo ? '/8k' : ''))
+    } catch { /* Some file viewers disallow history changes. */ }
     if (photo) return photos.open(false)
     try {
       renderer ??= createRenderer(() => !photo)
@@ -183,6 +200,7 @@ function startStudio(createRenderer, createPhotos) {
       await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
       if (token !== revision) return
       status.hidden = true
+      canvas.style.visibility = ''
       canvas.dataset.ready = item.id
       canvas.setAttribute('aria-label', item.name + ' 三维模型。拖动旋转，双击表面查看细节')
       download.disabled = false
@@ -217,10 +235,12 @@ function startStudio(createRenderer, createPhotos) {
   }
 
   const dialog = $('cameraDialog')
+  dialog.onclose = () => { if (pendingRoute) openLink() }
   let capturing = false, cancelled = false
   $('cameraTop').onclick = $('camera').onclick = () => {
     panel(false)
     if (!renderer || !canvas.dataset.ready) return
+    clearTimeout(timer)
     $('shotStatus').textContent = ''
     if (renderer.weak) dialog.querySelector('[value="3840"]').checked = true
     dialog.showModal()
@@ -235,7 +255,7 @@ function startStudio(createRenderer, createPhotos) {
     $('shotCancel').click()
   }
   $('shotSave').onclick = async () => {
-    if (capturing || !renderer || !current) return
+    if (capturing || !renderer || !current || canvas.dataset.ready !== current.id) return
     capturing = $('shotSave').disabled = true
     cancelled = false
     const size = Number(dialog.querySelector('input:checked').value)

@@ -61,7 +61,11 @@ function readMap(key) {
 
 async function parts(item) {
   const [header, ...maps] = await Promise.all([
-    source(item.id).then(inflate), ...item.maps.map(readMap)
+    source(item.id).then(inflate).catch(error => {
+      meshCache.delete(item.id)
+      throw error
+    }),
+    ...item.maps.map(readMap)
   ])
   const chunks = [new Uint8Array(header)]
   let length = header.byteLength
