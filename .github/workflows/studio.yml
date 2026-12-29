@@ -1,0 +1,30 @@
+name: Studio offline checks
+on:
+  push:
+    paths:
+      - 'Studio-69/**'
+      - 'tests/studio.cjs'
+      - '.github/workflows/studio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tests/studio.cjs
+            /Studio-69/*.js
+            /Studio-69/index.html
+            /Studio-69/catalog.json
+            /Studio-69/data/
+            /Studio-69/8K/
+      - name: Set up Chrome driver
+        run: npm install --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.56.1
+      - name: Check the extracted file with networking disabled
+        run: node tests/studio.cjs
