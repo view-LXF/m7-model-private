@@ -134,7 +134,7 @@ async function run() {
           }
           await set('pass','1');await frame();const baseColor=await sample(page);
           assert(beauty.pixels>128&&beauty.p90>beauty.p10,'empty/flat render');assert(baseColor.pixels>128);
-          appearance[preset]={beauty,baseColor}; 
+          appearance[preset]={beauty,baseColor};
         }
         if(hasLook){
           assert.notEqual(appearance.photo.beauty.hash,appearance.classic.beauty.hash,'beauty modes are identical');
@@ -192,4 +192,3 @@ async function run() {
   }finally{if(browser)await browser.close();if(server)await new Promise(r=>server.close(r));const clean=fs.realpathSync(root);assert.equal(path.dirname(clean),fs.realpathSync(os.tmpdir()));assert.match(path.basename(clean),/^studio-neutral-[A-Za-z0-9]+$/);fs.rmSync(clean,{recursive:true,force:true});}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});
-
