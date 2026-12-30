@@ -64,6 +64,59 @@ function switchLook(next,force=false) {
 Je('studioLook').onchange=ev=>switchLook(ev.target.value);
 switchLook(studioLook);
 async function $(H,j,re){''')
+    # Additional, opt-in gallery mode. Prior photo/classic camera and lighting stay unchanged.
+    if "/* STUDIO_GALLERY_FIT */" not in engine:
+        engine = once(engine, "if(look==='photo'){StudioPhoto.cards(e.background,n)}",
+                      "if(look!=='classic'){StudioPhoto.cards(e.background,n,look)}")
+        engine = once(engine, "look==='photo'?.036:.022", "look!=='classic'?.036:.022")
+        engine = once(engine, "look==='photo'&&weak?128:256", "look!=='classic'&&weak?128:256")
+        engine = once(engine, "let studioLook='photo',c=bx(n,studioLook,a)",
+                      "let studioLook=new URLSearchParams(location.search).get('look')==='gallery'?'gallery':'photo',c=bx(n,studioLook,a)")
+        engine = once(engine, "if(next!=='classic' && next!=='photo')return;", "if(!['classic','photo','gallery'].includes(next))return;")
+        engine = once(engine, "  fe();\n}\nJe('studioLook').onchange", "  fe();\n  if(m&&next==='gallery')V(w,false);\n}\nJe('studioLook').onchange")
+        engine = once(engine, 'if(studioLook==="photo"){ge=StudioPhoto.backdrop(Ke,De,Me,Oe)}',
+                      'if(studioLook!=="classic"){ge=StudioPhoto.backdrop(Ke,De,Me,Oe,studioLook)}')
+        engine = once(engine, "function V(H,j=!0){", """
+/* STUDIO_GALLERY_FIT */
+// Fit a generic centered static scene using projected bounding corners. This only changes camera FOV;
+// no geometry, physical dimensions, material, labels, model exports or asset data are changed.
+function fitGallery(){
+  if(!m||!s()||Y||t.clientWidth<1||t.clientHeight<1)return;
+  let W=t.clientWidth,H=t.clientHeight,top=document.querySelector('header').getBoundingClientRect().bottom+12,
+      bottom=document.querySelector('footer').getBoundingClientRect().top-15;
+  let margin=Math.max(20,W*.075), mid=(top+bottom)/2;
+  if(bottom-top<40){top=H*.18;bottom=H*.82;mid=H/2;}
+  r.updateMatrixWorld(true);
+  let d=m.userData.size,center=Rr(0,0,0).project(r),cx=(1+center.x)*W/2,cy=(1-center.y)*H/2;
+  let ratio=.25;
+  for(const sx of [-.5,.5])for(const sy of [-.5,.5])for(const sz of [-.5,.5]){
+    let p=Rr(d.x*sx,d.y*sy,d.z*sz).project(r), x=(1+p.x)*W/2,y=(1-p.y)*H/2;
+    if(!Number.isFinite(x)||!Number.isFinite(y))return;
+    ratio=Math.max(ratio,x>=cx?(x-cx)/Math.max(12,W-margin-cx):(cx-x)/Math.max(12,cx-margin),
+                              y>=cy?(y-cy)/Math.max(12,bottom-cy):(cy-y)/Math.max(12,cy-top));
+  }
+  r.fov=Qn.radToDeg(2*Math.atan(Math.tan(Qn.degToRad(r.fov)/2)*ratio*1.04));
+  r.fov=Qn.clamp(r.fov,5,110);
+  r.updateProjectionMatrix();q();
+}
+function V(H,j=!0){""")
+        engine = once(engine,'ye=H==="persp"?.34*Math.pow(re.x/10.32,2):0',
+                      'ye=H==="persp"&&studioLook!=="gallery"?.34*Math.pow(re.x/10.32,2):0')
+        engine = once(engine,'ie(Rr(-ye,ye*.35,0),Fe,H==="persp"?22.48:22.26,j)}',
+                      'ie(Rr(-ye,ye*.35,0),Fe,H==="persp"?22.48:22.26,studioLook==="gallery"?false:j);if(studioLook==="gallery")fitGallery()}')
+    if "/* STUDIO_GALLERY_STATE */" not in engine:
+        engine = once(engine, "let Y=false;\nfunction switchLook(next,force=false) {",
+                      "let Y=false,galleryAutoFrame=true;/* STUDIO_GALLERY_STATE */\nfunction switchLook(next,force=false) {\n  const prior=studioLook,restoreFrame=galleryAutoFrame;")
+        engine = once(engine,"  if(m&&next==='gallery')V(w,false);",
+                      "  if(m&&next==='gallery')V(w,false);\n  else if(m&&prior==='gallery'&&restoreFrame){X();V(w,false);}")
+        engine = once(engine,'r.setViewOffset(H,j,0,j/2-De,H,j),r.updateProjectionMatrix(),q()}function ie(',
+                      'r.setViewOffset(H,j,0,j/2-De,H,j),r.updateProjectionMatrix();if(studioLook==="gallery"&&galleryAutoFrame)fitGallery();q()}function ie(')
+        engine = once(engine,'function V(H,j=!0){if(!m)return;',
+                      'function V(H,j=!0){if(!m)return;galleryAutoFrame=true;')
+        engine = once(engine,'function tt(H){if(!m||!s())return;',
+                      'function tt(H){if(!m||!s())return;if(studioLook==="gallery")galleryAutoFrame=false;')
+        engine = once(engine,'o.addEventListener("start",()=>{cancelAnimationFrame(T)',
+                      'o.addEventListener("start",()=>{if(studioLook==="gallery")galleryAutoFrame=false;cancelAnimationFrame(T)')
     compressed = tag[2]
     if engine != previous_engine:
         packed = gzip.compress(engine.encode(), compresslevel=9, mtime=0)
@@ -80,6 +133,14 @@ body.day:not(.image) #stage[data-studio-look="photo"]{--surface:var(--studio-lig
 #stage[data-studio-look="photo"] #view{filter:none}
 #lightPanel{max-height:min(72vh,450px);overflow-y:auto;overscroll-behavior:contain}
 </style>''')
+    if 'value="gallery"' not in html:
+        html = once(html,'<option value="photo">摄影棚 · 柔光</option>',
+                    '<option value="gallery">展陈 · 明亮</option><option value="photo" selected>摄影棚 · 柔光</option>')
+        html = once(html,'</style>', """
+body:not(.image) #stage[data-studio-look="gallery"]{--surface:var(--studio-dark)}
+body.day:not(.image) #stage[data-studio-look="gallery"]{--surface:var(--studio-light)}
+#stage[data-studio-look="gallery"] #view{filter:none}
+</style>""")
     return html
 
 if __name__ == "__main__":
