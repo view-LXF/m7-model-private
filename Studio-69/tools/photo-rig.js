@@ -10,19 +10,19 @@ const StudioPhoto = (() => {
   };
   // Let the large emitter define the diffuse shapes; keep the rim and bounce subordinate.
   const photo = {
-    exposure: 1.10, environment: .88, hemi: .34,
+    exposure: 1.10, environment: .88, hemi: .45,
     directions: [
       [-4.3, 6.7, 6.8, 1.72, 0xfff2df], [4.9, 3.6, -5.8, 1.08, 0xe0ecff],
       [4.2, 1.1, 7.3, .42, 0xf6f6f3], [-3.1, 4.4, -7.2, .19, 0xfff5e6]
     ]
   };
   function cards(bg, panel) {
-    bg.setRGB(.13, .135, .142);
+    bg.setRGB(.195, .20, .209);
     // A broad silk key, a slim rim, warm bounce and two dark flags shape reflections.
     panel(-4.6, 5.3, 4.4, 8.8, 5.6, 4.7, 0xfff5e8);
     panel(4.3, 3.2, -4.9, 1.65, 6.4, 5.4, 0xe4eeff);
     panel(.4, 5.6, -1.2, 6.5, 2.6, 1.65, 0xfcfbf6);
-    panel(4.6, .8, 4.7, 4.6, 5.2, .92, 0xf2f5f5);
+    panel(4.6, .8, 4.7, 4.6, 5.2, 1.08, 0xf2f5f5);
     panel(-.9, -4.2, 2.7, 7.1, 3.9, .66, 0xf6e8d9);
     panel(3.9, -.5, -4.5, 2.4, 4.4, .08, 0x989a9c);
     panel(-5.4, .4, -.9, 1.7, 5.1, .07, 0x949595);

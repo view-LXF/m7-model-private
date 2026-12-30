@@ -24,6 +24,7 @@ def build(html):
     if tag is None:
         raise ValueError("Missing inline engine")
     engine = gzip.decompress(base64.b64decode(tag[2])).decode()
+    previous_engine = engine
     rig = START + "\n" + (BASE / "tools/photo-rig.js").read_text(encoding="utf-8").strip() + "\n" + END + "\n"
     if START in engine:
         previous = engine[engine.index(START):engine.index(END) + len(END)+1]
@@ -63,7 +64,10 @@ function switchLook(next,force=false) {
 Je('studioLook').onchange=ev=>switchLook(ev.target.value);
 switchLook(studioLook);
 async function $(H,j,re){''')
-    compressed = base64.b64encode(gzip.compress(engine.encode(), compresslevel=9, mtime=0)).decode()
+    compressed = tag[2]
+    if engine != previous_engine:
+        packed = gzip.compress(engine.encode(), compresslevel=9, mtime=0)
+        compressed = base64.b64encode(packed[:9] + bytes([255]) + packed[10:]).decode()
     html = html[:tag.start(2)] + compressed + html[tag.end(2):]
     if 'id="studioLook"' not in html:
         html = once(html, '<label><span>方向</span>', '''<label class="pass"><span>布光</span><select id="studioLook" aria-label="布光风格">
